@@ -1,22 +1,35 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>About Me</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael - Web Developer</title>
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center;padding:20px}
+h1{font-size:32px;margin-top:30px}
+p{color:#cbd5e1;font-size:17px}
+.badge{background:#22c55e;color:black;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:13px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px;max-width:500px;margin-left:auto;margin-right:auto}
+.card{background:white;color:#0f172a;padding:20px;border-radius:16px;text-decoration:none;font-weight:bold}
+.card span{display:block;font-weight:normal;color:#64748b;font-size:13px;margin-top:5px}
+.card:hover{background:#22c55e;color:white}
+.card:hover span{color:white}
+.footer{margin-top:30px;color:#94a3b8;font-size:13px}
+</style>
 </head>
 <body>
-  <h1>Hello, I'm Michael</h1>
-  <p>I'm learning web development from my phone.</p>
+<div class="badge">● LIVE ON THE INTERNET</div>
+<h1>Hello, I'm Michael 👋</h1>
+<p>I'm learning web development from my phone.<br>Check out what I've built:</p>
 
-  <h2>My Hobbies</h2>
-  <ul>
-    <li>Football</li>
-    <li>Music</li>
-    <li>Coding</li>
-  </ul>
+<div class="cards">
+<a class="card" href="portfolio.html">💼 Portfolio<span>My work & about me</span></a>
+<a class="card" href="calculator.html">🧮 Calculator<span>Try my calculator</span></a>
+<a class="card" href="todo.html">✅ Todo App<span>Add & finish tasks</span></a>
+<a class="card" href="restaurant.html">🍔 Restaurant<span>Menu website</span></a>
+<a class="card" href="form.html">📝 Contact Form<span>Send me a message</span></a>
+<a class="card" href="index.html">🏠 Home<span>You are here</span></a>
+</div>
 
-  <h2>Real Madrid</h2>
-  <p>Put your team here</p>
-
-  <a href="https://google.com">My Favourite Website</a>
+<p class="footer">Built by Michael • From my phone • 2026<br>GitHub: @Mikebloomberg-codes</p>
 </body>
 </html>
