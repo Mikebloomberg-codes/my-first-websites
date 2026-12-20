@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic Tac Toe - Michael's Game</title>
+<style>
+body{margin:0;background:#0f172a;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{margin-bottom:5px}
+.score{font-size:18px;margin:15px}
+.board{display:grid;grid-template-columns:repeat(3,100px);gap:10px;justify-content:center;margin:20px auto}
+.cell{width:100px;height:100px;background:white;color:#0f172a;font-size:50px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-radius:14px;cursor:pointer}
+button{background:#22c55e;border:none;padding:12px 25px;border-radius:20px;font-weight:bold;font-size:16px;cursor:pointer}
+a{color:#22c55e;display:block;margin-top:20px;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>❌ Tic Tac Toe ⭕</h1>
+<p>You are X - Beat the computer!</p>
+<div class="score">You: <span id="wins">0</span> | Computer: <span id="losses">0</span> | Draw: <span id="draws">0</span></div>
+<div class="board" id="board"></div>
+<h2 id="msg">Your turn!</h2>
+<button onclick="reset()">Play Again</button>
+<a href="index.html">← Back to Home</a>
+<script>
+let board=["","","","","","","","",""], over=false, wins=0, losses=0, draws=0;
+let el=document.getElementById("board");
+function draw(){
+el.innerHTML="";
+board.forEach((v,i)=>{
+let d=document.createElement("div");d.className="cell";d.textContent=v;
+d.onclick=()=>play(i);el.appendChild(d);
+});
+}
+function play(i){
+if(board[i]||over) return;
+board[i]="X"; check();
+if(!over){ let empty=board.map((v,i)=>v==""?i:-1).filter(v=>v!=-1); let r=empty[Math.floor(Math.random()*empty.length)]; board[r]="O"; check(); }
+draw();
+}
+function check(){
+let w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+for(let c of w){ if(board[c[0]] && board[c[0]]==board[c[1]] && board[c[1]]==board[c[2]]){
+over=true;
+if(board[c[0]]=="X"){wins++;document.getElementById("msg").textContent="YOU WIN! 🎉"} else {losses++;document.getElementById("msg").textContent="Computer wins 😢"}
+update(); return; }}
+if(!board.includes("")){over=true;draws++;document.getElementById("msg").textContent="It's a Draw!";update();}
+}
+function update(){document.getElementById("wins").textContent=wins;document.getElementById("losses").textContent=losses;document.getElementById("draws").textContent=draws;}
+function reset(){board=["","","","","","","","",""];over=false;document.getElementById("msg").textContent="Your turn!";draw();}
+draw();
+</script>
+</body>
+</html>
