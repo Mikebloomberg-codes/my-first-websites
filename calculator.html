@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 20px; background: #f0f0f0; }
+    .box { background: white; padding: 20px; border-radius: 10px; }
+    input { width: 80%; padding: 12px; margin: 5px; border-radius: 5px; border: 1px solid #ccc; font-size: 16px; }
+    button { padding: 12px 20px; margin: 5px; background: #1a73e8; color: white; border: none; border-radius: 5px; font-size: 16px; }
+    h2 { color: #1a73e8; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>My Calculator</h1>
+    <input type="number" id="num1" placeholder="First number"><br>
+    <input type="number" id="num2" placeholder="Second number"><br><br>
+
+    <button onclick="add()"> + Add </button>
+    <button onclick="subtract()"> - Minus </button><br>
+    <button onclick="multiply()"> x Multiply </button>
+    <button onclick="divide()"> / Divide </button>
+
+    <h2 id="result">Result: </h2>
+  </div>
+
+  <script>
+    function add() {
+      let a = Number(document.getElementById("num1").value);
+      let b = Number(document.getElementById("num2").value);
+      document.getElementById("result").innerText = "Result: " + (a + b);
+    }
+    function subtract() {
+      let a = Number(document.getElementById("num1").value);
+      let b = Number(document.getElementById("num2").value);
+      document.getElementById("result").innerText = "Result: " + (a - b);
+    }
+    function multiply() {
+      let a = Number(document.getElementById("num1").value);
+      let b = Number(document.getElementById("num2").value);
+      document.getElementById("result").innerText = "Result: " + (a * b);
+    }
+    function divide() {
+      let a = Number(document.getElementById("num1").value);
+      let b = Number(document.getElementById("num2").value);
+      document.getElementById("result").innerText = "Result: " + (a / b);
+    }
+  </script>
+</body>
+</html>
