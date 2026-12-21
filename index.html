@@ -8,38 +8,32 @@
 body { background:#0f0f0f; color:white; padding:20px; padding-bottom:100px; }
 body.light { background:white; color:black; }
 body.light .card { background:#f2f2f2; }
-
 .top { display:flex; gap:10px; margin-bottom:25px; }
 .top input { flex:1; padding:12px; border-radius:20px; border:none; background:#222; color:white; outline:none; }
 .top button { padding:12px 18px; border-radius:20px; border:none; background:#00c853; color:white; font-weight:bold; }
-
 h1 { font-size:32px; line-height:1.2; margin-bottom:10px; }
 .subtitle { color:#999; line-height:1.6; margin-bottom:25px; }
 h2 { font-size:18px; margin-bottom:15px; }
-
-.grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; padding-bottom: 80px; }
 .card { background:#1e1e1e; border-radius:15px; padding:22px 10px; text-align:center; text-decoration:none; color:white; display:block; }
 .card span { font-size:28px; display:block; margin-bottom:8px; }
 .card b { display:block; font-size:15px; }
 .card small { color:#999; font-size:12px; }
-.whatsapp { position:fixed; bottom:70px; right:15px; width:50px; height:50px; }
-.grid { padding-bottom: 80px; }
- right:20px; background:#25D366; width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; text-decoration:none; }
+.whatsapp { position:fixed; bottom:70px; right:15px; background:#25D366; width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; text-decoration:none; }
+.order-card { background:#00c853 !important; }
+.order-card small { color:#eaffef !important; }
 </style>
 </head>
 <body>
-
 <div class="top">
   <input id="search" placeholder="🔍 Search apps..." onkeyup="filter()">
   <button onclick="toggleMode()">🌙 Mode</button>
 </div>
-
 <h1>Hello, I'm Michael 👋</h1>
 <p class="subtitle">I'm learning web development from my phone.<br>Check out what I've built:</p>
-
 <h2>My Apps</h2>
-
 <div class="grid" id="apps">
+  <a class="card order-card" href="order.html"><span>🛒</span><b>ORDER NOW</b><small>Tap To Order On WhatsApp</small></a>
   <a class="card" href="portfolio.html"><span>💼</span><b>Portfolio</b><small>My work & about me</small></a>
   <a class="card" href="calculator.html"><span>🧮</span><b>Calculator</b><small>Try my calculator</small></a>
   <a class="card" href="todo.html"><span>✅</span><b>Todo App</b><small>Add & finish tasks</small></a>
@@ -57,9 +51,7 @@ h2 { font-size:18px; margin-bottom:15px; }
   <a class="card" href="game.html"><span>🎮</span><b>Game</b><small>Play Tic Tac Toe</small></a>
   <a class="card" href="#"><span>🏠</span><b>Home</b><small>You are here</small></a>
 </div>
-
 <a class="whatsapp" href="https://wa.me/233556664178">💬</a>
-
 <script>
 function toggleMode(){ document.body.classList.toggle('light'); }
 function filter(){
