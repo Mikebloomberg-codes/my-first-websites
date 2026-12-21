@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Game</title>
+<style>
+body{font-family:Arial;text-align:center;background:#0f172a;color:white;padding:20px}
+.card{background:white;color:#0f172a;max-width:380px;margin:20px auto;padding:20px;border-radius:16px}
+button{display:block;width:100%;padding:12px;margin:8px 0;border:2px solid #ddd;border-radius:10px;background:#f8fafc;font-size:16px;cursor:pointer}
+button:hover{background:#e0e7ff}
+a{color:#93c5fd;display:block;margin-top:15px}
+</style></head><body>
+<h1>🧠 Quiz Game</h1>
+<div class="card">
+<h2 id="q">Loading...</h2>
+<div id="opts"></div>
+<h3 id="score">Score: 0</h3>
+</div>
+<button onclick="location.reload()" style="width:auto;margin:10px auto;background:#22c55e;color:white;border:none">Play Again</button>
+<a href="index.html">← Back Home</a>
+<script>
+let qs=[
+ {q:"What is the capital of Ghana?",o:["Kumasi","Accra","Takoradi","Tamale"],a:1},
+ {q:"What is 7 x 8?",o:["54","56","64","48"],a:1},
+ {q:"Which animal is the largest?",o:["Elephant","Blue Whale","Giraffe","Hippo"],a:1},
+ {q:"What color do you get mixing blue + yellow?",o:["Purple","Orange","Green","Pink"],a:2},
+ {q:"How many days in a leap year?",o:["365","364","366","367"],a:2},
+];
+let i=0,score=0;
+function show(){
+ if(i>=qs.length){document.getElementById("q").textContent=`Done! Final Score: ${score}/${qs.length} 🎉`;document.getElementById("opts").innerHTML="";return;}
+ document.getElementById("q").textContent=qs[i].q;
+ let o=document.getElementById("opts");o.innerHTML="";
+ qs[i].o.forEach((opt,idx)=>{
+  let b=document.createElement("button");b.textContent=opt;
+  b.onclick=()=>{if(idx==qs[i].a){score++;alert("Correct! ✅")}else{alert("Wrong! ❌ Correct was: "+qs[i].o[qs[i].a])} i++;document.getElementById("score").textContent="Score: "+score;show();};
+  o.appendChild(b);
+ });
+}
+show();
+</script></body></html>
