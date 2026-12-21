@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joke App</title>
+<style>
+body{font-family:Arial;text-align:center;background:#7c3aed;color:white;padding:20px;min-height:100vh}
+.card{background:white;color:#0f172a;max-width:380px;margin:20px auto;padding:25px;border-radius:16px}
+button{padding:14px 22px;border:none;border-radius:10px;background:#7c3aed;color:white;font-size:17px;font-weight:bold;cursor:pointer}
+#joke{font-size:20px;line-height:1.5;margin:20px 0;min-height:80px}
+a{color:white;display:block;margin-top:15px}
+</style></head><body>
+<h1>😂 Joke Generator</h1>
+<p>Fresh jokes, every tap!</p>
+<div class="card">
+<div id="joke">Tap the button for a joke...</div>
+<button onclick="getJoke()">😂 New Joke</button>
+</div>
+<a href="index.html">← Back Home</a>
+<script>
+async function getJoke(){
+ document.getElementById("joke").textContent="Loading joke...";
+ try{
+  let r=await fetch("https://official-joke-api.appspot.com/random_joke").then(res=>res.json());
+  document.getElementById("joke").innerHTML=`<b>${r.setup}</b><br><br>${r.punchline}`;
+ }catch(e){
+  let jokes=["Why did the developer go broke? Because he used up all his cache! 😂","Why do programmers prefer dark mode? Because light attracts bugs! 🐛","What do you call a fish without eyes? A fsh! 🐟"];
+  document.getElementById("joke").textContent=jokes[Math.floor(Math.random()*jokes.length)];
+ }
+}
+getJoke();
+</script></body></html>
