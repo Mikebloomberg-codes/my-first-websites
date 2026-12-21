@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Now</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;padding:20px;text-align:center}
+.card{background:white;color:#0f172a;max-width:400px;margin:0 auto;padding:20px;border-radius:16px;text-align:left}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:14px;background:#22c55e;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold}
+a{color:#93c5fd;display:block;margin-top:15px}
+</style></head><body>
+<h1>🛒 Place Your Order</h1>
+<div class="card">
+<label>Your Name</label>
+<input id="name" placeholder="e.g. Kwame">
+<label>What do you want?</label>
+<select id="service">
+<option>Logo Design - GH₵ 100</option>
+<option>Website - GH₵ 500</option>
+<option>Flyer / Poster - GH₵ 50</option>
+<option>Business Card - GH₵ 80</option>
+<option>Other - Tell me in message</option>
+</select>
+<label>Details</label>
+<textarea id="details" rows="3" placeholder="e.g. I need a logo for my chop bar, red and yellow"></textarea>
+<button onclick="order()">Send Order on WhatsApp ✅</button>
+</div>
+<a href="index.html">← Back Home</a>
+<script>
+function order(){
+ let n=document.getElementById("name").value || "Customer";
+ let s=document.getElementById("service").value;
+ let d=document.getElementById("details").value;
+ let msg="Hello Michael! I want to order:\n\nName: "+n+"\nService: "+s+"\nDetails: "+d;
+ window.open("https://wa.me/233556664178?text="+encodeURIComponent(msg));
+}
+</script></body></html>
