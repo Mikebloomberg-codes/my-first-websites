@@ -4,16 +4,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michael - Web Developer</title>
 <style>
-body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center;padding:20px}
-h1{font-size:32px;margin-top:30px}
-p{color:#cbd5e1;font-size:17px}
-.badge{background:#22c55e;color:black;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:13px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px;max-width:500px;margin-left:auto;margin-right:auto}
-.card{background:white;color:#0f172a;padding:20px;border-radius:16px;text-decoration:none;font-weight:bold}
-.card span{display:block;font-weight:normal;color:#64748b;font-size:13px;margin-top:5px}
-.card:hover{background:#22c55e;color:white}
-.card:hover span{color:white}
-.footer{margin-top:30px;color:#94a3b8;font-size:13px}
+body {
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.top-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.top-bar input {
+  flex: 1; /* make search take all space */
+}
+
+.card {
+  padding: 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+p {
+  color: #cccccc; /* make text lighter, no be too dark */
+  line-height: 1.5;
+}
+
+.whatsapp-btn {
+  bottom: 20px;
+  right: 20px;
+  z-index: 10;
+}
 </style>
 </head>
 <body>
