@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather App</title>
+<style>
+body{font-family:Arial;text-align:center;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:white;padding:20px;min-height:100vh}
+.card{background:white;color:#0f172a;max-width:380px;margin:20px auto;padding:20px;border-radius:16px}
+input{padding:12px;width:70%;border:2px solid #ddd;border-radius:10px;font-size:16px}
+button{padding:12px 18px;border:none;border-radius:10px;background:#2563eb;color:white;font-size:16px;font-weight:bold;margin-top:10px}
+#result{font-size:20px;margin-top:15px}
+a{color:white;display:block;margin-top:15px}
+</style></head><body>
+<h1>🌤️ Weather App</h1>
+<p>Real live weather for any city</p>
+<div class="card">
+<input id="city" placeholder="Type a city e.g. Accra" value="Accra">
+<br><button onclick="getWeather()">Get Weather</button>
+<div id="result">Tap Get Weather...</div>
+</div>
+<a href="index.html">← Back Home</a>
+<script>
+async function getWeather(){
+ let city=document.getElementById("city").value || "Accra";
+ document.getElementById("result").textContent="Loading...";
+ try{
+  let g=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`).then(r=>r.json());
+  if(!g.results) throw new Error();
+  let loc=g.results[0];
+  let w=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m`).then(r=>r.json());
+  let c=w.current;
+  let emoji=c.weather_code==0?"☀️":c.weather_code<=3?"⛅":c.weather_code<=67?"🌧️":"🌦️";
+  document.getElementById("result").innerHTML=`<b>${loc.name}, ${loc.country}</b><br><span style="font-size:48px">${emoji} ${c.temperature_2m}°C</span><br>Humidity: ${c.relative_humidity_2m}%<br>Wind: ${c.wind_speed_10m} km/h`;
+ }catch(e){ document.getElementById("result").textContent="City not found. Try again."; }
+}
+getWeather();
+</script></body></html>
