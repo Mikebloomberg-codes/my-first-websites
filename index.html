@@ -18,7 +18,10 @@ p{color:#cbd5e1;font-size:17px}
 </head>
 <body>
 <div class="badge">● LIVE ON THE INTERNET</div>
-<h1>Hello, I'm Michael 👋</h1>
+<h1><div style="display:flex;gap:10px;justify-content:center;margin-bottom:15px;flex-wrap:wrap">
+<input id="search" oninput="filterCards()" placeholder="🔍 Search apps..." style="padding:12px;width:65%;max-width:300px;border-radius:10px;border:2px solid #ddd;font-size:16px">
+<button onclick="toggleMode()" style="padding:12px 16px;border:none;border-radius:10px;background:#f59e0b;color:white;font-weight:bold;cursor:pointer">🌙 Mode</button>
+</div>Hello, I'm Michael 👋</h1>
 <p>I'm learning web development from my phone.<br>Check out what I've built:</p>
 
 <div class="cards">
