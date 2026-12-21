@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Player</title>
+<style>
+body{font-family:Arial;text-align:center;background:#0f172a;color:white;padding:20px}
+.piano{display:flex;justify-content:center;gap:5px;margin:20px 0}
+.key{width:45px;height:150px;background:white;color:black;border-radius:0 0 10px 10px;font-weight:bold;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;cursor:pointer}
+.key:active{background:#fde68a}
+.drum{padding:15px 20px;margin:5px;border:none;border-radius:50%;background:#ef4444;color:white;font-size:24px;cursor:pointer;width:70px;height:70px}
+.drum:nth-child(2){background:#22c55e}.drum:nth-child(3){background:#3b82f6}.drum:nth-child(4){background:#a855f7}
+a{color:#93c5fd;display:block;margin-top:15px}
+</style></head><body>
+<h1>🎵 Music Studio</h1>
+<p>Tap the keys - make your own beat!</p>
+<h3>🎹 Piano</h3>
+<div class="piano">
+<div class="key" onclick="playNote(261)">C</div>
+<div class="key" onclick="playNote(294)">D</div>
+<div class="key" onclick="playNote(329)">E</div>
+<div class="key" onclick="playNote(349)">F</div>
+<div class="key" onclick="playNote(392)">G</div>
+<div class="key" onclick="playNote(440)">A</div>
+<div class="key" onclick="playNote(493)">B</div>
+</div>
+<h3>🥁 Drum Pad</h3>
+<div>
+<button class="drum" onclick="playDrum(150)">🥁</button>
+<button class="drum" onclick="playDrum(300)">👏</button>
+<button class="drum" onclick="playDrum(600)">🔔</button>
+<button class="drum" onclick="playDrum(900)">✨</button>
+</div>
+<p id="msg">Make a beat!</p>
+<a href="index.html">← Back Home</a>
+<script>
+let ctx;
+function playNote(f){
+ if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
+ let o=ctx.createOscillator(),g=ctx.createGain();
+ o.frequency.value=f;o.type="sine";g.gain.value=0.3;
+ o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.5);
+ document.getElementById("msg").textContent="Playing note 🎶";
+}
+function playDrum(f){
+ if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
+ let o=ctx.createOscillator(),g=ctx.createGain();
+ o.frequency.value=f;o.type="square";g.gain.value=0.2;
+ o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.15);
+ document.getElementById("msg").textContent="Boom! 🥁";
+}
+</script></body></html>
