@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Game</title>
+<style>
+body{font-family:Arial;text-align:center;background:#0f172a;color:white;padding:20px}
+#grid{display:grid;grid-template-columns:repeat(4,70px);gap:10px;justify-content:center;margin:20px auto}
+.card{width:70px;height:70px;background:#334155;border-radius:12px;font-size:32px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.card.open{background:white}
+button{padding:12px 20px;border:none;border-radius:10px;background:#a855f7;color:white;font-size:16px;font-weight:bold}
+a{color:#93c5fd;display:block;margin-top:15px}
+</style></head><body>
+<h1>🧠 Memory Game</h1>
+<h3 id="info">Moves: 0 | Matched: 0 / 8</h3>
+<div id="grid"></div>
+<button onclick="start()">Restart</button>
+<a href="index.html">← Back Home</a>
+<script>
+let emojis=["🍎","🍎","⚽","⚽","🚀","🚀","🎸","🎸","🐶","🐶","🍕","🍕","🌟","🌟","🎮","🎮"];
+let first=null,lock=false,moves=0,matched=0;
+function start(){
+ emojis.sort(()=>Math.random()-0.5);
+ first=null;lock=false;moves=0;matched=0;
+ let g=document.getElementById("grid");g.innerHTML="";
+ emojis.forEach(e=>{
+  let d=document.createElement("div");d.className="card";d.textContent="❓";
+  d.onclick=()=>{
+   if(lock||d.classList.contains("open")) return;
+   d.classList.add("open");d.textContent=e;
+   if(!first){first=d;return;}
+   moves++;document.getElementById("info").textContent=`Moves: ${moves} | Matched: ${matched} / 8`;
+   if(first.textContent==e){
+    matched++;first=null;
+    document.getElementById("info").textContent=`Moves: ${moves} | Matched: ${matched} / 8`;
+    if(matched==8) setTimeout(()=>alert(`You won in ${moves} moves! 🎉`),300);
+   } else {
+    lock=true;let f=first;first=null;
+    setTimeout(()=>{f.classList.remove("open");f.textContent="❓";d.classList.remove("open");d.textContent="❓";lock=false;},800);
+   }
+  };
+  g.appendChild(d);
+ });
+ document.getElementById("info").textContent="Moves: 0 | Matched: 0 / 8";
+}
+start();
+</script></body></html>
