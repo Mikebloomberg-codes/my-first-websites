@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flappy Bird</title>
+<style>
+body{font-family:Arial;text-align:center;background:#0f172a;color:white;padding:20px}
+canvas{background:#70c5ce;border-radius:12px;border:3px solid white}
+button{padding:14px 22px;border:none;border-radius:10px;background:#facc15;color:black;font-size:17px;font-weight:bold}
+a{color:#93c5fd;display:block;margin-top:15px}
+</style></head><body>
+<h1>🐦 Flappy Bird</h1>
+<h2 id="score">Score: 0 | Best: 0</h2>
+<canvas id="game" width="300" height="400" onclick="flap()"></canvas><br>
+<button onclick="flap()">TAP TO FLAP! 🐦</button><br><br>
+<button onclick="start()" style="background:#22c55e;color:white">Restart</button>
+<a href="index.html">← Back Home</a>
+<script>
+let c=document.getElementById("game"),ctx=c.getContext("2d");
+let bird, pipes, score, best=localStorage.getItem("flappyBest")||0, interval, gameOver;
+document.getElementById("score").textContent=`Score: 0 | Best: ${best}`;
+function start(){
+ bird={y:200,vy:0};pipes=[];score=0;gameOver=false;
+ clearInterval(interval);interval=setInterval(loop,30);
+}
+function flap(){ if(!gameOver) bird.vy=-8; }
+function loop(){
+ if(gameOver) return;
+ bird.vy+=0.5;bird.y+=bird.vy;
+ if(Math.random()<0.02) pipes.push({x:300,gapY:Math.random()*200+80});
+ pipes.forEach(p=>p.x-=3);
+ pipes=pipes.filter(p=>p.x>-50);
+ for(let p of pipes){
+  if(50+15>p.x && 50-15<p.x+40 && (bird.y-12<p.gapY-50 || bird.y+12>p.gapY+50)){
+   gameOver=true;clearInterval(interval);
+   if(score>best){best=score;localStorage.setItem("flappyBest",best);}
+   alert(`Game Over! Score: ${score} | Best: ${best}`);return;
+  }
+  if(p.x==50) score++;
+ }
+ if(bird.y>400||bird.y<0){gameOver=true;clearInterval(interval);alert(`Game Over! Score: ${score} | Best: ${best}`);return;}
+ document.getElementById("score").textContent=`Score: ${score} | Best: ${best}`;
+ ctx.fillStyle="#70c5ce";ctx.fillRect(0,0,300,400);
+ ctx.fillStyle="#22c55e";pipes.forEach(p=>{ctx.fillRect(p.x,0,40,p.gapY-50);ctx.fillRect(p.x,p.gapY+50,40,400);});
+ ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(50,bird.y,15,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="black";ctx.font="20px Arial";ctx.fillText("🐦",38,bird.y+7);
+}
+start();
+</script></body></html>
